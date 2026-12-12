@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`friends-reasons.autoregression` trains autoregressive models of brain activity on the CNeuroMod fMRI time series (`cneuromod2026` atlas, 1134 parcels) and plots **scaling curves**: how well the signal is predicted 1 to 6 volumes ahead as the amount of training data grows. It follows the setup of Paugam et al. 2024 (doi:10.1162/imag_a_00228). Models are fitted per subject.
+`friends-reasons.autoregression` trains autoregressive models of brain activity on the CNeuroMod fMRI time series (`cneuromod2026` atlas, 1134 parcels) and plots **scaling curves**: how well the signal is predicted 1 to 6 volumes ahead as the amount of training data grows. It follows the setup of Paugam et al. 2024 (doi:10.1162/imag_a_00228). Models are fitted per subject, and a second set of models pools the subjects (a shared encoder, then one head per subject).
 
-The design, the decisions behind it and the open points are in the handbook, `~/git/friends-reasons.handbook` (decisions 0002 and 0003, `design/folds.md`). **Draft defaults in `invoke.yaml` (fold fractions, seed, scaling points, window lengths) are not decided: do not present them as settled, and ask the author before changing the fold rule.**
+The design, the decisions behind it and the open points are in the handbook, `~/git/friends-reasons.handbook` (decisions 0002, 0003 and 0005, `design/folds.md`). **Draft defaults in `invoke.yaml` (fold fractions, seed, scaling points, window lengths, the `pooled:` block) are not decided: do not present them as settled, and ask the author before changing the fold rule.**
 
 Three model families are planned. Only the first exists:
 
-1. **Closed-form ridge** from sufficient statistics (built): an all-parcel model and an own-past model.
+1. **Closed-form ridge** from sufficient statistics (built): an all-parcel model and an own-past model per subject, then the models that pool subjects (see "How the pooled models work").
 2. Linear and non-linear GCNs (not started).
 3. Ridge on a frozen pretrained embedding, `facebook/universal-brain-base` (not started).
 
@@ -33,6 +33,7 @@ uv run invoke fetch           # Link or clone the source data, record the input 
 uv run invoke run-folds       # Build the fold table
 uv run invoke run-statistics --subject 05 --window 1   # Sufficient statistics of one chunk
 uv run invoke run-scores --subject 05 --window 1       # Fit and score from the statistics
+uv run invoke run-pooled-scores --window 1             # Models that pool subjects, from the statistics
 uv run invoke run-notebooks   # Draw the scaling curves into output_data/figures/
 uv run invoke run             # Full pipeline (cached: skips steps whose output exists)
 uv run invoke run-smoke       # End-to-end check on synthetic data, no CNeuroMod data needed
@@ -55,6 +56,21 @@ Read this before touching `analysis/`.
 - **Folds** (`analysis/folds.py`). Built from the run tables of `cneuromod.all.statistics`; nothing is recounted. The `ood` dataset is never trained on.
 - **Two steps** (`analysis/pipeline.py`). `run-statistics` reads the time series once and writes statistics; `run-scores` reads only statistics. Tests in `tests/test_ridge.py` check that this route equals scikit-learn's `Ridge` and `r2_score`.
 
+## How the pooled models work
+
+Read this before touching `analysis/shared_heads*.py` or `analysis/pooled_pipeline.py`.
+
+- **The model** is `X · W · H_s,h`: an encoder `W` (F, k) shared by all subjects and horizons, and a head `H_s,h` (k, P) per subject and horizon. It is linear, so its loss is a quadratic in the statistics that `run-statistics` writes, and nothing is read from the time series.
+- **Pooling** (`pooling_plan`). Statistics add across subjects. The pooled point `h` sums the point `h` of each subject; a subject without it gives its `all` point.
+- **Encoder** (`fit_encoder`). The all-parcel ridge on the pooled statistics, then the `k` leading right singular vectors of its fitted values, over all horizons and targets. Columns are ordered and scaled so that `WᵀGW = n·I` on the pooled training data. The encoder of a smaller rank is therefore the first columns of the largest one, and one projection per statistics file serves every rank.
+- **Heads.** `project` turns a subject's statistics into those of the encoded inputs (`WᵀGW`, `WᵀC`), and the existing `FullRidge`, `FullScorer` and `fit_and_score` are applied to them unchanged.
+- **Joint refinement** (`shared_heads_torch.py`, optional `torch` group). L-BFGS on the encoder and all heads together, from the closed form, with early stopping on the summed validation loss. The encoder is parametrised as `A·L⁻ᵀ` (`L` is the Cholesky factor of `AᵀGA` divided by `n`) so that it stays whitened: otherwise the head penalties could be escaped by rescaling. Only the refined encoder is kept; heads are refitted in closed form by the same code.
+- **Two steps** (`analysis/pooled_pipeline.py`). `fit_encoders` writes one file per pooled point (the encoder and the pooled-ridge coefficients); `score_subject` then loads one subject's statistics at a time. This order keeps memory to one subject's held-out statistics.
+- **Tests** (`tests/test_shared_heads.py`): the identity encoder gives the per-subject ridge, the pooled ridge equals a ridge on the concatenated samples, and R² from projected statistics equals a direct fit of `X·W·H` on the samples.
+- A nonlinear encoder cannot be fitted from the statistics. It belongs to the GCN family.
+
+**Overall score.** Every score table has one more row per model, scaling point, fold and dataset: `network = all`, `horizon = mean`, the mean R² over all parcels and horizons. The `horizon` column therefore mixes integers and the word `mean`: read it as text.
+
 The fold table in `output_data/folds/` is git-tracked, and the handbook holds a copy (`design/folds/cneuromod_folds.tsv`) with the commit that generated it. After rebuilding the table, update that copy and the commit named on the handbook page.
 
 ## Architecture
@@ -71,7 +87,7 @@ The fold table in `output_data/folds/` is git-tracked, and the handbook holds a 
 
 See **Data** below for datalad datasets, sensitive data, and recording asset versions.
 
-- `invoke.yaml` — all path and data config (`output_data_dir`, `source_data_dir`, `notebooks_dir`, `datasets:` and `files:` for data assets, then the `folds:`, `model:`, `scaling:`, `smoke:` and `slurm:` settings)
+- `invoke.yaml` — all path and data config (`output_data_dir`, `source_data_dir`, `notebooks_dir`, `datasets:` and `files:` for data assets, then the `folds:`, `model:`, `scaling:`, `pooled:`, `smoke:` and `slurm:` settings)
 - `tasks.py` — project-specific invoke tasks; imports reusable tasks from `airoh` (`airoh.acquisition` for data fetching, `airoh.utils` for general helpers)
 - `analysis/` — pure Python analysis logic, called by tasks in `tasks.py`
 - `notebooks/` — Jupyter notebooks executed by `run_notebooks` via `airoh.utils.run_notebooks`; notebooks receive `OUTPUT_DATA_DIR`, `SOURCE_DATA_DIR` and `FIGURES_DIR` as environment variables, and write into `FIGURES_DIR/{notebook_stem}/`, not directly under `output_data/`

@@ -14,9 +14,8 @@ import numpy as np
 import pandas as pd
 
 from analysis import timeseries_reader as reader
-from analysis.ridge import FullRidge, OwnPastRidge
 from analysis.scaling import scaling_cuts, training_order
-from analysis.scores import FullScorer, OwnPastScorer, select_alphas
+from analysis.scores import fit_and_score
 from analysis.sufficient_stats import Statistics, total
 
 HELD_OUT_FOLDS = ("val", "test", "ood")
@@ -123,7 +122,14 @@ def compute_statistics(folds, loader, subject, window, settings, output_dir, n_p
     return index
 
 
-def _load_eval(target, curve_datasets):
+def load_fold(target, fold, curve_datasets):
+    """Sum of one held-out fold over the datasets of a curve, or None if empty."""
+    members = [Statistics.load(path) for path in sorted((target / "eval").glob(f"{fold}_*.npz"))
+               if curve_datasets == "all" or path.stem.split("_", 1)[1] in curve_datasets]
+    return total(members) if members else None
+
+
+def load_eval(target, curve_datasets):
     """Held-out statistics, per (fold, dataset) and summed per fold as (fold, "all").
 
     The sums cover the datasets of the curve for `val` (the penalty of a curve
@@ -144,33 +150,26 @@ def _load_eval(target, curve_datasets):
 
 def _score_point(train, units, alphas):
     """R² (H, P) of both models on the training subset and on every unit."""
-    results = {}
-    for name, model_class in (("all_parcels", FullRidge), ("own_past", OwnPastRidge)):
-        model = model_class(train)
-        full = name == "all_parcels"
-        solve = model.rotated_coefficients if full else model.coefficients
-        make = (lambda stats: FullScorer(model, stats)) if full else OwnPastScorer
-        validation = units.get(("val", "all"))
-        if validation is not None and validation.n_samples:
-            scorer = make(validation)
-            chosen = select_alphas(np.stack([scorer.sse(solve(alpha)) for alpha in alphas]), alphas)
-        else:
-            chosen = np.full(train.target_sq.shape, float(np.median(alphas)))
-        coefficients = solve(chosen)
-        scores = {("train", "subset"): make(train).r2(coefficients)}
-        for unit, stats in units.items():
-            scores[unit] = make(stats).r2(coefficients)
-        results[name] = {"r2": scores, "alpha": chosen}
-    return results
+    return {name: fit_and_score(name, train, units, alphas)
+            for name in ("all_parcels", "own_past")}
 
 
-def _summary_rows(results, networks, context):
-    """Mean R² per network (and over all parcels) for one scaling point."""
+def summary_rows(results, networks, context):
+    """Mean R² per network (and over all parcels) for one scaling point.
+
+    One more row per model, fold and dataset is the overall score: `network`
+    is `all` and `horizon` is `mean`, the mean over all parcels and horizons.
+    """
     groups = {"all": np.ones(len(networks), dtype=bool)}
     groups.update({name: networks == name for name in pd.unique(networks)})
     rows = []
     for model, result in results.items():
         for (fold, dataset), r2 in result["r2"].items():
+            if np.isfinite(r2).any():
+                rows.append({**context, "model": model, "fold": fold, "dataset": dataset,
+                             "horizon": "mean", "network": "all",
+                             "r2_mean": float(np.nanmean(r2)),
+                             "r2_median": float(np.nanmedian(r2))})
             for horizon in range(r2.shape[0]):
                 for network, mask in groups.items():
                     values = r2[horizon, mask]
@@ -192,7 +191,7 @@ def solve_and_score(subject, window, settings, output_dir, networks):
     index = pd.read_csv(target / "scaling_index.tsv", sep="\t", dtype={"point": str})
     rows, parcel_scores = [], {}
     for curve, group in index.groupby("curve", sort=False):
-        units = _load_eval(target, settings["curves"][curve])
+        units = load_eval(target, settings["curves"][curve])
         for _, point in group.iterrows():
             folder = target / "train" / f"curve-{curve}_seed-{point['seed']}"
             train = Statistics.load(folder / f"hours-{point['point']}.npz")
@@ -200,7 +199,7 @@ def solve_and_score(subject, window, settings, output_dir, networks):
             context = {"subject": subject, "window": window, "curve": curve,
                        "seed": int(point["seed"]), "point": point["point"],
                        "hours": float(point["hours"])}
-            rows.extend(_summary_rows(results, networks, context))
+            rows.extend(summary_rows(results, networks, context))
             for model, result in results.items():
                 for (fold, dataset), r2 in result["r2"].items():
                     if dataset in ("all", "subset", "ood"):

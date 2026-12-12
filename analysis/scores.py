@@ -11,7 +11,7 @@ is what `sklearn.metrics.r2_score` does.
 
 import numpy as np
 
-from analysis.ridge import own_past_blocks
+from analysis.ridge import FullRidge, OwnPastRidge, own_past_blocks
 
 
 def r2_from_sse(sse, statistics):
@@ -21,6 +21,13 @@ def r2_from_sse(sse, statistics):
     total = statistics.target_sq - statistics.target_sum ** 2 / statistics.n_samples
     with np.errstate(divide="ignore", invalid="ignore"):
         return np.where(total > 0, 1.0 - sse / total, np.nan)
+
+
+def sse_on_inputs(statistics, coefficients):
+    """Squared error (H, P) of coefficients on the inputs (H, F, P), no eigenbasis."""
+    linear = (coefficients * statistics.cross).sum(axis=1)
+    quadratic = np.stack([(one * (statistics.gram @ one)).sum(axis=0) for one in coefficients])
+    return statistics.target_sq - 2.0 * linear + quadratic
 
 
 class FullScorer:
@@ -68,3 +75,31 @@ def select_alphas(sse_per_alpha, alphas):
     """
     best = np.argmin(sse_per_alpha, axis=0)
     return np.asarray(alphas, dtype=np.float64)[best]
+
+
+def choose_alphas(solve, scorer, alphas, shape):
+    """Penalty (H, P) chosen on a validation scorer; the median penalty without one."""
+    if scorer is None or scorer.statistics.n_samples == 0:
+        return np.full(shape, float(np.median(alphas)))
+    return select_alphas(np.stack([scorer.sse(solve(alpha)) for alpha in alphas]), alphas)
+
+
+def fit_and_score(model_name, train, units, alphas):
+    """Fit one ridge (`all_parcels` or `own_past`) and score it.
+
+    `units` maps `(fold, dataset)` to statistics; the penalty is chosen per
+    target on `("val", "all")`. Returns `{"r2": {unit: (H, P)}, "alpha": (H, P)}`,
+    with the training subset scored as `("train", "subset")`.
+    """
+    full = model_name == "all_parcels"
+    model = FullRidge(train) if full else OwnPastRidge(train)
+    solve = model.rotated_coefficients if full else model.coefficients
+    make = (lambda stats: FullScorer(model, stats)) if full else OwnPastScorer
+    validation = units.get(("val", "all"))
+    chosen = choose_alphas(solve, make(validation) if validation is not None else None,
+                           alphas, train.target_sq.shape)
+    coefficients = solve(chosen)
+    scores = {("train", "subset"): make(train).r2(coefficients)}
+    for unit, stats in units.items():
+        scores[unit] = make(stats).r2(coefficients)
+    return {"r2": scores, "alpha": chosen}

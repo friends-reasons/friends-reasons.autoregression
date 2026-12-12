@@ -12,10 +12,16 @@ dependencies = [
     "pandas>=1.3",
     "numpy>=1.24",
     "h5py>=3.8",
+    "scipy>=1.10",
     "scikit-learn>=1.3",
     "ruff",
     "pytest",
 ]
+
+# Only the joint refinement of the pooled model needs it
+# (`run-pooled-scores --joint`): `uv sync --group torch`.
+[dependency-groups]
+torch = ["torch>=2.2"]
 
 [tool.pytest.ini_options]
 # Confine collection to tests/: source_data/ holds symlinked datasets that ship

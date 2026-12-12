@@ -99,6 +99,24 @@ scaling:
   # One training order per seed.
   seeds: [0, 1, 2]
 
+# Models that pool subjects (`run-pooled-scores`): a pooled ridge, and an encoder
+# shared by all subjects with one ridge head per subject (handbook, decision
+# 0005). Draft defaults.
+pooled:
+  # Subject labels (e.g. [sub-01, sub-02]), or "all" for every subject of the
+  # fold table. Subjects without statistics for a window are left out.
+  subjects: all
+  # Number of columns of the shared encoder; one model per rank.
+  ranks: [16, 32, 64, 128, 256, 512]
+  # Joint refinement of the encoder and the heads (`--joint`, needs torch).
+  joint:
+    ranks: [64, 256]
+    # A step is `iterations_per_step` L-BFGS iterations, then one validation
+    # loss. Stops after `patience` steps without improvement.
+    max_steps: 20
+    iterations_per_step: 10
+    patience: 3
+
 # `run-smoke`: a synthetic dataset and a reduced design, written apart from the
 # real outputs.
 smoke:
@@ -107,6 +125,8 @@ smoke:
   windows: [1, 2]
   hours: [0.1, 0.2]
   seeds: [0]
+  ranks: [2, 4, 8]
+  joint_ranks: [4]
 
 # `invoke submit`: one Slurm array element per (subject, window). `account` and
 # `cluster` are empty until the author chooses the Alliance Canada cluster;

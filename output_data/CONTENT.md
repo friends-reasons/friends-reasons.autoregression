@@ -8,9 +8,14 @@ Once the pipeline has run, this folder contains the following.
   - `eval/{fold}_{dataset}.npz` — one per held-out fold and dataset;
   - `train/curve-{curve}_seed-{seed}/hours-{point}.npz` — the running sum at each scaling point;
   - `scaling_index.tsv` — per curve, seed and point: number of runs, hours and samples. Also the marker that the chunk is done.
-- `scores/{subject}_window-{NN}_scores.tsv` — tidy table (`run-scores`): `subject`, `window`, `curve`, `seed`, `point`, `hours`, `model` (`all_parcels`, `own_past`), `fold`, `dataset`, `horizon`, `network`, `r2_mean`, `r2_median` (over the parcels of the network; `all` is every parcel). `dataset` is `all` for a fold pooled over datasets and `subset` for the training subset itself.
+- `scores/{subject}_window-{NN}_scores.tsv` — tidy table (`run-scores`): `subject`, `window`, `curve`, `seed`, `point`, `hours`, `model` (`all_parcels`, `own_past`), `fold`, `dataset`, `horizon`, `network`, `r2_mean`, `r2_median` (over the parcels of the network; `all` is every parcel). `dataset` is `all` for a fold pooled over datasets and `subset` for the training subset itself. Rows with `horizon = mean` and `network = all` are the overall score: the mean over all parcels and horizons.
 - `scores/{subject}_window-{NN}_parcels.npz` — R² per parcel, arrays `(horizon, parcel)` named `curve|seed|point|model|fold`, for the pooled folds.
-- `figures/figure_scaling/` — the scaling-curve figures and a table of the last scaling point (`run-notebooks`).
+- `pooled/window-{NN}/curve-{curve}_seed-{seed}/` — encoders of the models that pool subjects (`run-pooled-scores`), one `.npz` per pooled scaling point:
+  - `hours-{point}.npz` — `encoder` (inputs × largest rank; a smaller rank is its first columns) and `coefficients` (the pooled ridge, per horizon, float32);
+  - `hours-{point}_joint-rank-{KKKK}.npz` — `encoder` refined jointly with the heads at that rank, and `validation_loss` per refinement step (`--joint` only).
+- `scores/pooled_window-{NN}_scores.tsv` — tidy table of the pooled models (`run-pooled-scores`), one block per subject scored. Same columns as the per-subject tables, plus `subject_hours` (the subject's own share of `hours`, which is summed over subjects here) and `rank`. `model` is `pooled_ridge` (no rank), `shared_heads` (one row set per rank), `shared_heads_selected` (the rank with the best validation score), and with `--joint` `shared_heads_joint` and `shared_heads_joint_selected`.
+- `scores/pooled_window-{NN}_parcels.npz` — R² per parcel, arrays `(horizon, parcel)` named `subject|curve|seed|point|model|fold`, for the pooled ridge and the selected ranks.
+- `figures/figure_scaling/` — the scaling-curve figures per horizon and per network, the overall score of every model (`overall_*.png`), and tables of the last scaling point (`run-notebooks`).
 - `slurm/` — `jobs.tsv`, `array.sh` and `logs/`, written by `invoke submit`.
 - `smoke/` — the synthetic source and every output of `invoke run-smoke`, with the same layout.
 - `local/` — outputs of runs given `--output-dir output_data/local` (a subset of parcels).
