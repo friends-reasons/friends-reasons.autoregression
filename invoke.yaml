@@ -1,0 +1,151 @@
+# invoke.yaml
+
+# Notebooks folders
+notebooks_dir: notebooks
+
+# source data folders
+source_data_dir: source_data
+
+# output data folders
+output_data_dir: output_data
+
+# figures base dir — each notebook writes into figures_dir/<notebook_stem>/,
+# which airoh also uses as the "already ran" sentinel for that notebook.
+figures_dir: output_data/figures
+
+# Datalad datasets
+#
+#   - `url`        : remote to clone when no local checkout is available
+#   - `output_dir` : where the dataset is made available inside source_data/
+#   - `source`     : an existing local checkout to symlink instead of cloning
+#
+# cneuromod_all holds the parcelled time series (annexed content, fetched by
+# `fetch-timeseries`). run_tables is cneuromod.all.statistics: its run tables
+# list every run, its duration and whether a time series exists; they are plain
+# git files, so installing the tree is retrieving them.
+datasets:
+  cneuromod_all:
+    url: https://github.com/courtois-neuromod/cneuromod.all
+    output_dir: source_data/cneuromod.all
+    source: ../cneuromod.all
+  run_tables:
+    url: https://github.com/courtois-neuromod/cneuromod.all.statistics
+    output_dir: source_data/cneuromod.all.statistics
+    source: ../cneuromod.all.statistics
+
+# Where the run tables are inside the run_tables dataset.
+run_tables_subdir: output_data/run_tables
+
+# Parcel -> network table (index, name, network). It ships in no upstream
+# repository: cneuromod.all.connectome_stats builds it, so it has no `url` and is
+# linked from a local checkout of that project.
+files:
+  parcel_networks:
+    source: ../cneuromod.all.connectome_stats/source_data/cneuromod2026_networks.tsv
+    output_file: source_data/cneuromod2026_networks.tsv
+
+# Which derivative subdataset of each cneuromod.all dataset holds the time series.
+timeseries_marker: timeseries
+
+# Parcellation of the time series (1134 parcels: cortex, subcortex, cerebellum).
+parcellation: cneuromod2026
+
+# TR is not recorded in the .h5 files. 1.49 s, as in cneuromod.all.connectome_stats.
+tr_seconds: 1.49
+
+# Fold table (`run-folds`). Draft defaults: the fractions, the seed and the
+# Friends test episodes are open points in the handbook (decision 0003).
+folds:
+  seed: 0
+  # Target share of the duration for each held-out fold; the rest is training.
+  fractions: {val: 0.1, test: 0.1}
+  # Never trained on.
+  ood_datasets: [ood]
+  # No time series at the common TR.
+  exclude_datasets: [emotion-videos]
+  # Stimulus-locked datasets: the unit that gets one fold for every subject.
+  # `field` is task, run or session_run; `pattern` captures the unit name.
+  stimulus_units:
+    friends: {field: task, pattern: '^(s\d+e\d+)'}            # episode
+    movie10: {field: task, pattern: '^([a-z]+)'}              # movie
+    narratives: {field: task, pattern: '^(.+?)(?:Story|Recall|Recency)$'}  # story
+    petit-prince: {field: run}                                # section, both languages
+    harrypotter: {field: run}                                 # section
+    mutemusic: {field: session_run}                           # track identity not checked
+  # Units set by hand as test, per dataset (e.g. friends: [s06e01, s06e02]).
+  # Empty: the test units are drawn like the validation ones.
+  fixed_test_units:
+    friends: []
+  # Datasets the Universal Brain Model encoder saw in pretraining.
+  ubm_pretraining_datasets: [mario, shinobi, things]
+
+# Ridge models (`run-statistics`, `run-scores`).
+model:
+  # Number of past volumes used as inputs.
+  windows: [1, 2, 5, 10]
+  # Targets are 1 to n_horizons volumes ahead.
+  n_horizons: 6
+  # Relative penalties: the penalty applied is alpha * n_samples.
+  alphas: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0]
+
+# Scaling curves. Draft defaults, open in the handbook (decision 0002).
+scaling:
+  # Training hours of each point; a last point, "all", holds every training run.
+  hours: [0.5, 1, 2, 5, 10, 20, 50, 100]
+  # Curve name -> datasets whose training runs it draws from, or "all".
+  curves:
+    friends: [friends]
+    mixed: all
+  # One training order per seed.
+  seeds: [0, 1, 2]
+
+# `run-smoke`: a synthetic dataset and a reduced design, written apart from the
+# real outputs.
+smoke:
+  output_dir: output_data/smoke
+  n_parcels: 12
+  windows: [1, 2]
+  hours: [0.1, 0.2]
+  seeds: [0]
+
+# `invoke submit`: one Slurm array element per (subject, window). `account` and
+# `cluster` are empty until the author chooses the Alliance Canada cluster;
+# `submit` refuses to call sbatch while `account` is empty.
+slurm:
+  cluster: ""
+  account: ""
+  time: "12:00:00"
+  cpus: 16
+  mem: 64G
+
+# provenance records, written by `fetch` and `run` (see airoh.provenance).
+manifest_file: source_data/MANIFEST.json
+provenance_file: output_data/PROVENANCE.json
+provenance_hash_max_bytes: 104857600
+
+# `invoke verify` settings.
+verify:
+  skip_checks: []
+  ignore_paths:
+    - ruff.toml
+    - output_data/figures/*
+    - output_data/smoke/*
+    - .fetch_failures.json
+    - cneuromod2026
+    - .tsv
+    # Pages of the handbook repository, named in CLAUDE.md.
+    - design/folds.md
+    - design/folds/cneuromod_folds.tsv
+    # A model name on the Hugging Face hub, not a path.
+    - facebook/universal-brain-base
+    # A path inside the cneuromod.all.statistics checkout, and the naming
+    # pattern of the h5 keys.
+    - output_data/run_tables
+    - "ses-XXX/*"
+    # Written by `invoke run`, `run-notebooks` and `submit`.
+    - PROVENANCE.json
+    - output_data/PROVENANCE.json
+    - figures/figure_scaling
+    - jobs.tsv
+    - logs
+  max_tracked_bytes: 10485760

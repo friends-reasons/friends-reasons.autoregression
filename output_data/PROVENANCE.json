@@ -1,0 +1,1570 @@
+{
+  "command": "/home/pbellec/git/friends-reasons.autoregression/.venv/bin/invoke run --subject 05 --window 1",
+  "environment": {
+    "lockfiles": {
+      "uv.lock": "e651c9b35b34584182afb2af8e90b7fcceffd188493e9e2f30f646853a494cd3"
+    },
+    "packages": {
+      "airoh": "0.6.0",
+      "h5py": "3.16.0",
+      "invoke": "3.0.3",
+      "jupyter": "1.1.1",
+      "matplotlib": "3.11.2",
+      "nbconvert": "7.18.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "pytest": "9.2.0",
+      "requests": "2.34.2",
+      "ruff": "0.17.7",
+      "scikit-learn": "1.10.0"
+    },
+    "platform": "Linux-6.8.0-149-generic-x86_64-with-glibc2.35",
+    "python": "3.14.0"
+  },
+  "inputs": {
+    "assets": {
+      "cneuromod_all": {
+        "commit": "12ca07058afd4cb1ba538a5d3b8dcfeb88852a37",
+        "resolved_path": "/home/pbellec/git/cneuromod.all",
+        "sha256": null
+      },
+      "parcel_networks": {
+        "commit": "1566b0275ef2ffa633575ce8f411b887df5bc037",
+        "resolved_path": "/home/pbellec/git/cneuromod.all.connectome_stats/source_data/cneuromod2026_networks.tsv",
+        "sha256": "0bbd5319a6d54ae3f6f22c819f5b2933852cf3603468421c88b2ed361ff81bc8"
+      },
+      "run_tables": {
+        "commit": "3fb6d567aa8fba27e0e4a1993eca1c44f1193f71",
+        "resolved_path": "/home/pbellec/git/cneuromod.all.statistics",
+        "sha256": null
+      }
+    },
+    "manifest_file": "source_data/MANIFEST.json",
+    "manifest_sha256": "9914c0b4907d0e912b8cc75d58c5b5112136caca5ba4a43b766f061298cf0374"
+  },
+  "outputs": {
+    "figures/figure_scaling/last_point_horizon-1.tsv": {
+      "sha256": "46d4fb563750d0ba056a5761a1378b3ee1fed300e3ab774febe5dc81660367c0",
+      "size_bytes": 246
+    },
+    "figures/figure_scaling/networks_horizon-1.png": {
+      "sha256": "85ffc93be4945a25babb2958074335972d6fe97eef8ea4f19aa80112893d8704",
+      "size_bytes": 80264
+    },
+    "figures/figure_scaling/scaling_sub-05_window-01.png": {
+      "sha256": "5c1329a58a03d2faf6ff5775c39e6bc8ebad52878f876535e4839ef0c144eabf",
+      "size_bytes": 184057
+    },
+    "folds/cneuromod_folds.tsv": {
+      "sha256": "d61ad9501b6f60be7e326863ae38ea81bd53c16f7bee06f1eda6c9efdff9c456",
+      "size_bytes": 373117
+    },
+    "folds/folds_summary.tsv": {
+      "sha256": "b694bf463689095db4287ca13cfe15c7ac0f1f0940c14a9a197c111ec10badb7",
+      "size_bytes": 715
+    },
+    "local/figures/figure_scaling/last_point_horizon-1.tsv": {
+      "sha256": "0d7dbeb746964be13992c4f03981cdecf73e9d59fb8b3aa105930c421683498d",
+      "size_bytes": 645
+    },
+    "local/figures/figure_scaling/networks_horizon-1.png": {
+      "sha256": "b9aa2102398adcd7e6329c8a6091b9a8716d01e4895f0508546e9371bbb36d07",
+      "size_bytes": 80680
+    },
+    "local/figures/figure_scaling/scaling_sub-05_window-01.png": {
+      "sha256": "b605fb38e1632b1f1baf1970f85abb7db7bf60f467b5d23043767cc9ddcd1ab4",
+      "size_bytes": 173148
+    },
+    "local/figures/figure_scaling/scaling_sub-05_window-02.png": {
+      "sha256": "8d1954a60db4ad69787a89db4e737b9c91370b9d3ac192f2968074794341f69d",
+      "size_bytes": 184966
+    },
+    "local/figures/figure_scaling/scaling_sub-05_window-05.png": {
+      "sha256": "66c9f38e2c10ef67b3395bb5cfb640b3631752c4d3386ef6283cfbaded10b744",
+      "size_bytes": 198556
+    },
+    "local/scores/sub-05_window-01_parcels.npz": {
+      "sha256": "8ca3b2b62e415c2eb6ccd77923cbf7f595efdf88018f8452bee8ae6a2ac5a61a",
+      "size_bytes": 903941
+    },
+    "local/scores/sub-05_window-01_scores.tsv": {
+      "sha256": "b051b0e22a6c2bf29bb3a058a42bfc415512245a3c3c880b64b769b956f71175",
+      "size_bytes": 15788320
+    },
+    "local/scores/sub-05_window-02_parcels.npz": {
+      "sha256": "faf976c60c8018b32fad94727767454600748d119f537027260dade6cf106fee",
+      "size_bytes": 897103
+    },
+    "local/scores/sub-05_window-02_scores.tsv": {
+      "sha256": "8cce23b48fc8b0447e900a0ed28bea74ce07f236120dd52fc8d30a285c1f1f19",
+      "size_bytes": 15736308
+    },
+    "local/scores/sub-05_window-05_parcels.npz": {
+      "sha256": "b30a7015ba3d778be2e8a534cbffd9c394e63d80df0a9f40f0d9b365cf82e2ad",
+      "size_bytes": 887540
+    },
+    "local/scores/sub-05_window-05_scores.tsv": {
+      "sha256": "53b0cf83bacf6abd34bfd703f126607d270352bb596bd7ea84ba475d4ca9c89a",
+      "size_bytes": 15649412
+    },
+    "local/statistics/sub-05/window-01/eval/ood_ood.npz": {
+      "sha256": "624bc4e288b830145e6c170b8afd237908564063c17e7b1257bcabc10d6c5f54",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_friends.npz": {
+      "sha256": "0539dc55a21fbea91e41e7597d22161963d07baa3ca24abc50d7e9ca6ab819fd",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_harrypotter.npz": {
+      "sha256": "b20aa0de4e0358909667411e73ef836aeee313ccd34a30491c3ec9575bda6799",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_hcptrt.npz": {
+      "sha256": "46fc98218c7dfe6d173e643f814ef0d288b832b76df7e8c7b2ba44e801915c74",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_langlocalizer.npz": {
+      "sha256": "977df13e9aea6cea7e1d04f08741cf0d13a9fe62ed7e7ad25595d42f51639e56",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_mario.npz": {
+      "sha256": "4086c5018948e21ab1347927e2c2817c60266ce026e38ec62213291e7baac5e3",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_mario3.npz": {
+      "sha256": "bc7a05d158778588b45d1e8e7c544f1469b3d3f921b5c12fbc49d5ec6d42e3d0",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_mariostars.npz": {
+      "sha256": "ccb381449862654f56663ddddf087ae78d0a188a677e612d911535f6f23ed487",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_movie10.npz": {
+      "sha256": "8a3b7c0bfad31f3e7b3b5c3f1c997d2ca230ba2d68876a4dbbf09650afea84b7",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_mutemusic.npz": {
+      "sha256": "87e65798f715a30ff0702ce5b40102b824d6c1eae93073065c14e21da2ecc86e",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_narratives.npz": {
+      "sha256": "9016e649208ab6a31ed4e6006d1f9e50a0d1089750ba9b458312046f0ca0b16a",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_petit-prince.npz": {
+      "sha256": "02f3fa3a89314b8947916323afc40c49f0402bc2eb3ed8d921ced88df3bd824a",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/test_retinotopy.npz": {
+      "sha256": "ec9ce300bc20efa6491da6bfc116c02e32575bd5a9a307cd475497742cb661fd",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_friends.npz": {
+      "sha256": "1f01e4348630acc878fc9eb7f16da251b9042605f4dbb128cabf821d60f6ed03",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_harrypotter.npz": {
+      "sha256": "c1a56ce37fc9ac5d52fc2d6ddc8e37901a854d3558b9e4df87ee171d8773dae4",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_hcptrt.npz": {
+      "sha256": "8b1e1b9dd9119fde5b343a817b7344b4bb3e2584435f083e40e31d89c8011eb6",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_langlocalizer.npz": {
+      "sha256": "01ffa22a8a73eda98d2ad2b4b0603403346c9b5da4b52db8a75253312884548d",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_mario.npz": {
+      "sha256": "f6b9bb1e378839ebf6028cc538e175f670af6b71193616cfd5bd5f3ed88d95f0",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_mario3.npz": {
+      "sha256": "0255d1502b48380fefad7c39ec303adbcb2a86a2f89f2cce442654fd724be737",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_mariostars.npz": {
+      "sha256": "3bb8032f73513846bfee083f33fb5934ff18fe5631453fa8151e3e7907fbd7f9",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_movie10.npz": {
+      "sha256": "b7902f6cd71fa74798542477c345c20692d273cc4e343e67d5e808b479b51f48",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_narratives.npz": {
+      "sha256": "fb29a0564a7f7a1df4902e1a2b349d2a0444fb5445537c42e376d2826b88e0bf",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_petit-prince.npz": {
+      "sha256": "127efbac15ccb517a936ed6b987b9e9c3bfa66bf43914443a7c6763e10c29407",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/eval/val_retinotopy.npz": {
+      "sha256": "707a9003712d4823b739cd57dbb487f6fd61eb9c28e6afe121e25f7bb206061a",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/scaling_index.tsv": {
+      "sha256": "efc9765f924629b56f5f8cd25beb7d29bcf4c124532b884a81cdccb4abaff993",
+      "size_bytes": 1498
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-0.5.npz": {
+      "sha256": "ac1a887f3964aff82b1eb07eeccfbbd5a2d1ec22efbfcd4f3ee54f20aed6e7e1",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-1.npz": {
+      "sha256": "eb28e4be16693968a558ad014fb745d9a3a3d29f9d17b1dde9da9c6f3fd5c84b",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-10.npz": {
+      "sha256": "723f2df8532f90942d91242d9a2f814dd50899c7100fa5fe870e783d1a561eb2",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-2.npz": {
+      "sha256": "e3e2bf97bea81c3eedcc2bbbd5734f8493eb342bbca5a5519b916041a72ca845",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-20.npz": {
+      "sha256": "ae2aff23f430f53e707482a6b777e19f2b08b126c54a37efbaa903cb4031878d",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-5.npz": {
+      "sha256": "6f261a174989ddb5b5ae070dcabadc4fb13d5bbc44b823e1c84abc11543e8fd0",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "07920e9b9a8a750ec46429b74d4701c6cbd5159a91e9994b1fea4a65c3fef01f",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-0.5.npz": {
+      "sha256": "08d8c8542c8b0984cd493107ed31b5610e7981ebd868b2d0b333d5c708d969e9",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-1.npz": {
+      "sha256": "bb692549ed0b41796cd46a59346f8c115cfc888136c9e21240cf13f3eec0e515",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-10.npz": {
+      "sha256": "6f5c3e91ba69f349353d9525666b252e15039ff097e3235de084c1abd6ba4a7f",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-2.npz": {
+      "sha256": "90642e466fa47c807fd6d10108243e245b77d7d943270cb4ff006629963e094d",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-20.npz": {
+      "sha256": "6b2d42b245af6182a75049899b717cac5bac48b9d41701f82a0629c639103cfd",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-5.npz": {
+      "sha256": "f21c1c8082da2daf383d1df4b2b8f6b6ca53f2dc2ba166e88ec83ab92ea341f2",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-1/hours-all.npz": {
+      "sha256": "015f25a6fdbbefb6277ae0e6faeaec8f3f102a1a1ffe7c6476f59c7ed11dc7ec",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-0.5.npz": {
+      "sha256": "08d8c8542c8b0984cd493107ed31b5610e7981ebd868b2d0b333d5c708d969e9",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-1.npz": {
+      "sha256": "17056deeca7bf05c377f1861f9f57a0cf2077b2862b2975c2ae9c157e31cc098",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-10.npz": {
+      "sha256": "db849502867f59e7a824ee262eebb573640539834e6496e041ac9f2a45b96016",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-2.npz": {
+      "sha256": "956e8714263c5ca28bf6a14a1b1b4eaccd6d99265dd3356af800c90ff78e33d1",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-20.npz": {
+      "sha256": "45b17a8ce0faa052122e190d1a7211a44a023c750ead25713690c604541375fb",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-5.npz": {
+      "sha256": "c4ed5f413f64297a41500cb882287eedcd502cfe06a819abfbd15d4e4816de58",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-friends_seed-2/hours-all.npz": {
+      "sha256": "3ca45dc4aafd0e66326d838fc483d04d2edd1f64f06e5b8c5014e4165b188257",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-0.5.npz": {
+      "sha256": "ac1a887f3964aff82b1eb07eeccfbbd5a2d1ec22efbfcd4f3ee54f20aed6e7e1",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-1.npz": {
+      "sha256": "eb28e4be16693968a558ad014fb745d9a3a3d29f9d17b1dde9da9c6f3fd5c84b",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-10.npz": {
+      "sha256": "078a901679b1e34f2cdf34895b75ad7c0e5d878d89cb1c955808ac8b5c5a4199",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-2.npz": {
+      "sha256": "2bd21ae869ddafcde694b773847f190fcd8ced50f71e5ef0f07ac91e6c6bb240",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-20.npz": {
+      "sha256": "3339770048dcc31cc0e37a97598b2089c59d6e8401f8e007324db22865026a0c",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-5.npz": {
+      "sha256": "5077e28fe3ad0d5feb8d9a69a323f453ae82ce5cf9c8ea8d9757f03794dde152",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-50.npz": {
+      "sha256": "39dbe16a2f087e66ed2332294b0e82c8ddc9a77822b8e941eee73ab4be6b452b",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "58856dd254574b1739416dd888d839cd849f5dd6182f942ea4ebd036ab4eb619",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-0.5.npz": {
+      "sha256": "08d8c8542c8b0984cd493107ed31b5610e7981ebd868b2d0b333d5c708d969e9",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-1.npz": {
+      "sha256": "ea75beb1987b7ee1ae87ad8867830aae02bb5e4c01f7c817e2586fb7fef91b1f",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-10.npz": {
+      "sha256": "9970b779ffff3627829ee56acfb4d52a3fa285738b7b0bfea2acae7d57990dd2",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-2.npz": {
+      "sha256": "7f35a956f685502ce653d175a1471d0b3a416275c2b9e0b2b33fa3ee10c7ee9e",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-20.npz": {
+      "sha256": "97eee6388daad05ac9697d5bcfc6bac1df93ad9f04ee4dc0336a72196bda97c4",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-5.npz": {
+      "sha256": "87d163164183c794e8974bb9297e9ab87bcaad46936c46f1c010ffdd2875e28f",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-50.npz": {
+      "sha256": "53456e84e6910cc1c7fe5466d95f3ad8aaf1fb10bca35a0e4ba801d11bf47ec9",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-all.npz": {
+      "sha256": "b8892288f31af28e99930291b471361bdb25c180b6a94e631470c9a6d92d5219",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-0.5.npz": {
+      "sha256": "32a9cc2552ba496fadb4047257d599c0b45d2b3b41de01f2091a833eafa3ba9f",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-1.npz": {
+      "sha256": "850e2607160f3fe5b298bcd3cc333c22081f56f0c39695c6535b1ff6c8c18c75",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-10.npz": {
+      "sha256": "65c661fbd9dc19eda8cedf1c3e0fa49cb709ac088ad4606321f6801997a75852",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-2.npz": {
+      "sha256": "789ad25e3032bca8e57f0e39d2065b51fc12e2c81ebb85fa1f8a691fd095b133",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-20.npz": {
+      "sha256": "6677d2b2a0fe351d12a442f6307f6ef228343ecd51154bdad52c0df694416ef1",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-5.npz": {
+      "sha256": "dd962f95ddecf17dcd9a601359464f25aead310031912e65b5c330c1ef376219",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-50.npz": {
+      "sha256": "94ed168b65b6bb592ea5f0aee8f72803f1231da044fbbf082ef9ac194a54d4a9",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-all.npz": {
+      "sha256": "86380e6ae81ac44a8b76c05fe9e5155b122ccca2d9203e53be33aafb75b527ed",
+      "size_bytes": 570864
+    },
+    "local/statistics/sub-05/window-02/eval/ood_ood.npz": {
+      "sha256": "9a701671e554729bfd33b7c558569214c9e77ef2e5447593d7088f980f0d1f5e",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_friends.npz": {
+      "sha256": "1aec8754f3aad1aac67290d011ae212a7057cceee92e468502410dc57db1efc7",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_harrypotter.npz": {
+      "sha256": "c3505d9efe1cb9fc751a0ad223547f23cf02d0498c0d8dc16f969ea6f1c17d56",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_hcptrt.npz": {
+      "sha256": "9cca3979fba8cb83b3d7ba844e7564d187862b638a45053ffb27645a4744739b",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_langlocalizer.npz": {
+      "sha256": "33c6e946c0c827b52ecb2b4a87576bfee5c537551d78d740e0c0e5b61a82d6dc",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_mario.npz": {
+      "sha256": "cd8c339db10ff6ccbe227fcb4e582a81ba27ed5f713289592b44d612c8c29b2e",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_mario3.npz": {
+      "sha256": "bd938adfa62ad071e950225b9f2e4e4b0d37b2871066f63ba523eb481d13f607",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_mariostars.npz": {
+      "sha256": "669d177d7458529af46538c03091ad12904f4e23d2e3b22695fe07748a880402",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_movie10.npz": {
+      "sha256": "b9d6d827d3594208a877c01b32475814fe5c9992e8a067c45cbeb5c8b6003c82",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_mutemusic.npz": {
+      "sha256": "517ff209f9b4c9b57588b9ff7c960f5fc430cadbb87680faf3bd7f3b22b032f9",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_narratives.npz": {
+      "sha256": "e33874053643194ac67ff205590c412b3f3b9e5221b118027efb221f4c7ac20b",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_petit-prince.npz": {
+      "sha256": "f7794880076b19d11c03e978b2f6c3f42484141c23f1a852b912778c5e31d553",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/test_retinotopy.npz": {
+      "sha256": "2316f277afa015b9bb5bf97f3fcddd835229ebe1505e21ad22999ad5585e3d3f",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_friends.npz": {
+      "sha256": "0739b3424b197489bbee9c5793ce1daac31a08466b46a2c79b2bbaab8ee664c8",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_harrypotter.npz": {
+      "sha256": "3f3f8d29de6dd2f24564c5e64836589866e83abc324d75a63ec322880b074bcd",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_hcptrt.npz": {
+      "sha256": "ffb769cc0fdc5341adb1f429936cc23e0dbda4586dd23c8e07158750bf1433fd",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_langlocalizer.npz": {
+      "sha256": "f4ac78161926153ddfa002a4820989e3172c0aeda3d3b33efcb28c08567c4b0b",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_mario.npz": {
+      "sha256": "9542773a237fefea108d8746d573e0fc38e862931dc0d6f8bfb2eb07d18ad71b",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_mario3.npz": {
+      "sha256": "cf1348c8ca52d292f3abe2dda02446831414702d88a618842c0e3567a0791870",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_mariostars.npz": {
+      "sha256": "897bd3c64c78bcccef508453e101868b59c8c2c09172d89bb15296f9e086e206",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_movie10.npz": {
+      "sha256": "a342876f85b20bb6f65703fd05235a582d137c8046019af0b770040dac48514b",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_narratives.npz": {
+      "sha256": "ec0b0044e8f3360f1e1f493d68f6bb509021311650ce8e7817bccee7e3152c52",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_petit-prince.npz": {
+      "sha256": "fb01dd5902dbb37c5d88f6a61d55d4a38f21127150be2f3240f7aaefac16c0da",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/eval/val_retinotopy.npz": {
+      "sha256": "bc176787fb2c7f18cbb76153c495c3cd3f23ffdfed26762b6a65b1507d2ff54e",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/scaling_index.tsv": {
+      "sha256": "9f1fe38db7418dd73ea19bdc9c390e900d445b3c46e7dbfb39c1f01e3c888765",
+      "size_bytes": 1498
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-0.5.npz": {
+      "sha256": "6d026cec2a564fdacd4d120d719ddde2d111c5ba0d40562280a41f8dcd1587d0",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-1.npz": {
+      "sha256": "0bcc048e95615bb9fb96adbd0151314d889d72ab7a8193fc4042e76cdcb9c213",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-10.npz": {
+      "sha256": "522d4af486bd733cbc3d96fb9ec2450a4570b8f51c769e75eaa3b75d6131f36f",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-2.npz": {
+      "sha256": "4fa17bef4f0596e861a54e239ce1bc5332bc97d784cc2d33019cf7960269ba99",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-20.npz": {
+      "sha256": "384a228ec0ee9f3865f6a7c219c75f893a4a9bfa2d86ad68f15e355458c8e9fe",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-5.npz": {
+      "sha256": "ae00045cf0dc6aa3d89ca111a46ead830e933129852518cfa4ad56507ab0531f",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "cb30538898cefd1a09560ec6f161f2b7c086e5410c3a346252f51ad3de58ca01",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-0.5.npz": {
+      "sha256": "c04adcfc22d595fa7543c5d15cbe98862b2281363b28f1ad0ea563c067ffe919",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-1.npz": {
+      "sha256": "086af3eb3c56d09d74308270d8cf296ef6ab4b40a953c9ad524c72cc906bf2c2",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-10.npz": {
+      "sha256": "53c68d137989a44d24dc7d250f9d06e9e9d1df15b49231a0f3ae6fc304595b06",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-2.npz": {
+      "sha256": "72033d2b29888799e96ba674f694e8d38a9ebadc4523b543276fed1e931bf3b1",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-20.npz": {
+      "sha256": "50794fb5dda16d81c75827f795ade7f074ea40b995f73bc59aef5f7e48f852fe",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-5.npz": {
+      "sha256": "31699994a18fa9cbdc2ca304f797a68bf66c6d4c95ded5cc9a521e95437ba971",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-1/hours-all.npz": {
+      "sha256": "6670e27dca207cf1acfe916fea64e11d72f5738cd2958b4b8bb1838ffe6798f5",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-0.5.npz": {
+      "sha256": "c04adcfc22d595fa7543c5d15cbe98862b2281363b28f1ad0ea563c067ffe919",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-1.npz": {
+      "sha256": "47d7c6d1461b4e1fd06cb3aca9e54d8c85cd2569fed017586e7110127ce6fb93",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-10.npz": {
+      "sha256": "ba86624955d25f87a814bed707af8b108f5b557c9d9445c510b90c07d9b20d4f",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-2.npz": {
+      "sha256": "b349d3ccd4d1c4e1d432444d155e45128d511fac743c5515b1d50359a6694cd1",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-20.npz": {
+      "sha256": "996b2c94742385d29dc62e72414100dc46e4b5cd763318df6295c2e26d55d9fc",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-5.npz": {
+      "sha256": "f9e06744a0b954bb398909eea9c6100fd263b363db1fa22d8612218bb6f85b64",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-friends_seed-2/hours-all.npz": {
+      "sha256": "abcee8dd3ff623dc92321a6582de79d1a7f51c11f1066d19c46d8dbb4af2628f",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-0.5.npz": {
+      "sha256": "6d026cec2a564fdacd4d120d719ddde2d111c5ba0d40562280a41f8dcd1587d0",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-1.npz": {
+      "sha256": "0bcc048e95615bb9fb96adbd0151314d889d72ab7a8193fc4042e76cdcb9c213",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-10.npz": {
+      "sha256": "30ce1bc924734e07b57bb2f20a89cda348b5a60ffc60279ca5a69fc52a85d6fb",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-2.npz": {
+      "sha256": "e6e463e4d7cb32423593d3b515a5170fc81415ba7bf803920449365632261478",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-20.npz": {
+      "sha256": "1849fc88e5cfb287ff141147df790f53f594dd0b958fe0f1efb6d2ccdfca3027",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-5.npz": {
+      "sha256": "c403b7305f60c2506007a112c899f59b0e354815153a535f496afbf58b0aa3fa",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-50.npz": {
+      "sha256": "0a055ce1f61111991d56031caf07c8f596be52c3356a32f24a3f1aac16afd800",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "d4ca38f4c497b43a703499140bcd259b33795b1c6f56b40aa03a0ce5dcb6a97a",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-0.5.npz": {
+      "sha256": "c04adcfc22d595fa7543c5d15cbe98862b2281363b28f1ad0ea563c067ffe919",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-1.npz": {
+      "sha256": "e0ce3f9dcb6382075e50ab936df87b9023d37561d193a67c49c67091464f0ac7",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-10.npz": {
+      "sha256": "2f9fc63373d97d5c1de6ab7fca5e976ad69ae018a9d424854e42fe0ad3446fb9",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-2.npz": {
+      "sha256": "1ad14c4a8ca90dbf0c7523006b70b08161154dde5c7f7a765ee7dda94b1fa62c",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-20.npz": {
+      "sha256": "698ca468d8594942c732589b7ef94f653a0fc9dde4a464ac9f8ec7801179e3f0",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-5.npz": {
+      "sha256": "3daeb84a813393ab8715db741d35eed61a5e6611d48052e20d9e474429cd9618",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-50.npz": {
+      "sha256": "3ae2234bf99ec2a149eb27b878171b9fadf0814bdde9ff0a0fd926e74df0d855",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-1/hours-all.npz": {
+      "sha256": "21e4265ce46652bd1335f8b42ceae28642c3e8a36d9fe02b4075c0bd1a560e04",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-0.5.npz": {
+      "sha256": "eaba866b6cdadc8e449dfe4d7e02b4212c43689a92d55f9bb5820613b091d130",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-1.npz": {
+      "sha256": "2bf81c5e6e15818f50b89845e97f4013a15e019e618a762f47bba1fdc9f261d9",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-10.npz": {
+      "sha256": "54be43bb783d934706ef9a658664ad6536c3634f2437864c216e456f411f0c6a",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-2.npz": {
+      "sha256": "006217e281e08da0359867ec97c7fd20f55a68eba1ddb2af51774d8a0d67a583",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-20.npz": {
+      "sha256": "0dcc2aab0401055bc2169696d03ff7ad178115ee5e805ac350939842b85609a3",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-5.npz": {
+      "sha256": "9f1f1c3f935ab9a3e44024cfce27d503b99e2aaf66b44bd6cca72cb56e375004",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-50.npz": {
+      "sha256": "efb9df2775f71d30fe15672f6e3ad76a22c7354bdd5de697e7b2dd15e36fd734",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-02/train/curve-mixed_seed-2/hours-all.npz": {
+      "sha256": "d91bd51b3290499e0396490ab7b255f0fd49e5959cd3cf17dda335b7f27510fb",
+      "size_bytes": 1290864
+    },
+    "local/statistics/sub-05/window-05/eval/ood_ood.npz": {
+      "sha256": "bad849568bb17a788d5d45b2fc893b1b55ef316695b51b37cd5268b638ca38d3",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_friends.npz": {
+      "sha256": "55a36e175e269cbcfa71693ec5b9b1539daaa3563bf33d25690b15a096671c86",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_harrypotter.npz": {
+      "sha256": "098c9b2300994073dbbf565be7ffe926328e990a11428f41c22480c7c766edcb",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_hcptrt.npz": {
+      "sha256": "85a6b2d968865a57219ccd5fcc4fefa65b3b93eccd81689afed075e80d013778",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_langlocalizer.npz": {
+      "sha256": "164441586cb0231df3da59d70cd9be57d422b74625a254fe2e539f0ada14f0f1",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_mario.npz": {
+      "sha256": "839d91bc8751e38a9cd3c6fee140e1c5520cff5b66ae8878337c445e60d9a093",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_mario3.npz": {
+      "sha256": "a790821fc1464c4afef376d438dcfa5480890f173727c90fe66ba679abe2c042",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_mariostars.npz": {
+      "sha256": "435e4556bf60eb97452efc26818d1fe43354e115e28e10439901ea483b05eebd",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_movie10.npz": {
+      "sha256": "d0417b5509a0fcac007fc630118d378817d20a97ba4729bcb29744cf5289de6e",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_mutemusic.npz": {
+      "sha256": "4016ff542b2475b55efbfcde45217812e831e29f9abeec5fbe7c1615ea4b7e76",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_narratives.npz": {
+      "sha256": "38562556d41d330db9c4219bb6d5e966dc88be83042e02ad0ba3ba5e460d526c",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_petit-prince.npz": {
+      "sha256": "e096a8094bdeca143bea5838a2c44b31d2db9f7555e28c1ac5d74b6c97498c78",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/test_retinotopy.npz": {
+      "sha256": "a06618c5342d5d27f71e034d196a9998d5bb91b6a826a65b06a118d7696382a5",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_friends.npz": {
+      "sha256": "2ac24db8b16c1734927ab143806ac98e5bc96c8678abb54ebd2b772224ce1c66",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_harrypotter.npz": {
+      "sha256": "455e905a69472b1ca65a8544fe9b50de766ef6b0f46d83abec7069cf862d6b4b",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_hcptrt.npz": {
+      "sha256": "50821105cfcc817e0fc784006fddd0481ea455874046a77655c334205adffd85",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_langlocalizer.npz": {
+      "sha256": "8b3d5a1a291aaf945886d841263c127d22b937d327ca2ce692f906e77527c5a2",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_mario.npz": {
+      "sha256": "2bd3542dfa895a8a9c2ab8fcaf446b70576b5bfce7d7f8bba5de0e5ba6014cb8",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_mario3.npz": {
+      "sha256": "3accfedb0ef504953f1b5ab7b4ed7cb017826f122a166fbafefbccfd9b0a3624",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_mariostars.npz": {
+      "sha256": "643562876bcbd7a536593a2c0e463aca1035a66b5a8bb7e9376044f87a822546",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_movie10.npz": {
+      "sha256": "fda526a45ac3072a6737a979d17ed5e311a0835efad21afc807b2b5fea7be649",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_narratives.npz": {
+      "sha256": "4e4018ea34a97f6c8bb82c04b7d00aacd91e22683f08f3bb894f48faa03cfb29",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_petit-prince.npz": {
+      "sha256": "8e5c0ca10a37479eb67e9a1a8c8274be201579bd0030b1cb5cbe73a5e5557d5a",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/eval/val_retinotopy.npz": {
+      "sha256": "a122cf1065947012c7c48f0a16e5c056a1f5bd20f169433047fdf3b92e9aed6e",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/scaling_index.tsv": {
+      "sha256": "96717e71d58b44c226d60f17c1a141e02732c0c1abcd9c3dfc999fdd3c30d651",
+      "size_bytes": 1498
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-0.5.npz": {
+      "sha256": "42bdac148f6ccb4f57bebaf668621d52c92e67f90a3f4b2dd92be08c4a5a20c2",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-1.npz": {
+      "sha256": "239b69e3bf3afbc41e50ec8568e9775372f9b3e0a364cd5c0a43d3bf143fc6f8",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-10.npz": {
+      "sha256": "18c2435236c12eb176fc38355891e29c77788519d3156019e23c819d93b73efc",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-2.npz": {
+      "sha256": "72459378f834f1af676d331416ec84c7ecc5e15ef3ef3d1c6b82b16094e8398b",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-20.npz": {
+      "sha256": "5098061b43fab681b08fd06fdd94310f9141ebf79da145e8413d26ef49f72620",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-5.npz": {
+      "sha256": "4f235131654fd6285c970992b59b2bd24c7dcda52bdc99f8d93722dffb0ef379",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "2d02dabbcdb8a467a04afdc9dcf33be071042edefc071a19e0a128fcd8e66d1d",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-0.5.npz": {
+      "sha256": "dcf38813aa050eb0b0536e0e2a0f332aa5632588545de9914897419b3bac0bc9",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-1.npz": {
+      "sha256": "c6d3e9c2fd3be3c071258326e752d7be4059e7aa4939b6a5eed4d8aea0fe8e91",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-10.npz": {
+      "sha256": "9326bd761e2a224f19cad21e091bb897208519e454aab03dd3c382a389cda4ee",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-2.npz": {
+      "sha256": "82f6ced8221e6136dad6f4dc973a2fbe3fb1c93312f2f086997193f11b5f4ee1",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-20.npz": {
+      "sha256": "75a2cfe47325c4d3714daaa3fead04d754def879a1fc408268934423520494c8",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-5.npz": {
+      "sha256": "1582a2809b90a5c1fb190a714cca2a3bbd1cb9f767ce9732f939093a5fec7398",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-1/hours-all.npz": {
+      "sha256": "1d8b86837fe6d3583fc4fc6f26a98c0cb810a54682014da9adffb476734f64ea",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-0.5.npz": {
+      "sha256": "dcf38813aa050eb0b0536e0e2a0f332aa5632588545de9914897419b3bac0bc9",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-1.npz": {
+      "sha256": "5e1de236dd878fdcd6be825a8c3aa1fc8e5497a9366dd2e7b90ed25d63fcb4a4",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-10.npz": {
+      "sha256": "cdff1da70cb37f5136bbc0909528ae8f317138c70fc26c04abd9df5cce2523ff",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-2.npz": {
+      "sha256": "c0d2dfb6530ea7c29f2de44a1b567adc1b0237569cf59361cac2900b92c2cc71",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-20.npz": {
+      "sha256": "f45368844beeab06afbd4b95ed12f6cdf40e4743dacfcf0789910fdbb061995f",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-5.npz": {
+      "sha256": "b4aae0fc0e0f68c29b757f70a6a8c30161da8f4d22f45b10a8052ad8fb2c7413",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-friends_seed-2/hours-all.npz": {
+      "sha256": "af2a56442c9af2b473e345636a5951966e9c4829ddf3cc1884e1e57a39c5ba4c",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-0.5.npz": {
+      "sha256": "42bdac148f6ccb4f57bebaf668621d52c92e67f90a3f4b2dd92be08c4a5a20c2",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-1.npz": {
+      "sha256": "239b69e3bf3afbc41e50ec8568e9775372f9b3e0a364cd5c0a43d3bf143fc6f8",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-10.npz": {
+      "sha256": "090da9f820fa21d84e2f81d274a27e60320caa2995fc56d12fbf26ff90762bf6",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-2.npz": {
+      "sha256": "2a87b3e97b406c90fdde7ac26224640144bd6e3f73c9ca3fecf1b34874d10eb2",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-20.npz": {
+      "sha256": "36ed69478bdcc2d125df913e82a084daeae62a88c7ef0688a27e6f8f928e64f4",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-5.npz": {
+      "sha256": "b9d0b2ccc3205388a999b9fb4a83f0ee238019e05cda9675538824202d13a460",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-50.npz": {
+      "sha256": "c3204daa9125c6ab6ec2fe96d0b0149b76d9ebcdb2b4d4dba743e5b5b1fa0749",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "f2911e431282f5b6084e58cd4f5a3ced8d20443469343fd75c5a05d5cac58135",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-0.5.npz": {
+      "sha256": "dcf38813aa050eb0b0536e0e2a0f332aa5632588545de9914897419b3bac0bc9",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-1.npz": {
+      "sha256": "d454afc030360668d20a51ff228aba72ae29b0e38071f03a66b9480a207252e3",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-10.npz": {
+      "sha256": "ed5c8081a96044555401f9859fd9161012cf3ad43c502f8797d097401cf48b9a",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-2.npz": {
+      "sha256": "1ef378b65d43fdaa3f6b53a8fd5ebeb73a8ecd61c87e34d8a060cd682c5400a7",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-20.npz": {
+      "sha256": "7666a2f54af9b4a5c2e39e167531cd519acc6617652bfc25dadc6d6d83ede707",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-5.npz": {
+      "sha256": "0e81a58ec67acda0019451f78d559fc287c673de91a6f185f14bf7525df47fad",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-50.npz": {
+      "sha256": "34c872cdfac964a535718f64591890ef6da16886545d878c69a88e0ea6f80c4d",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-1/hours-all.npz": {
+      "sha256": "708cd8343fe01cd93322452a0516e98ec6091c5d8da2c43af07a58f29b26e366",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-0.5.npz": {
+      "sha256": "e0ce2554914791a1f262990ea10860d640007e2b366e04c1a4be533281f4ad57",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-1.npz": {
+      "sha256": "b607fcf38b2e3d6bfd58a40d300d3b937a64a4782b19cdd3ab163915fcf1d289",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-10.npz": {
+      "sha256": "4ba707b873818bff920d08524cf9f88521c8887ee099c2e36335f34fa7aaa432",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-2.npz": {
+      "sha256": "e96c57bfd1f94ccf049ebe2e3454ac89d71439d0a373b8d37b110f18e136e9d1",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-20.npz": {
+      "sha256": "d40e0e26cd72b4847d8a0e61d66dce8bfc5248a0645748880370858e6b84474c",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-5.npz": {
+      "sha256": "3c32d93ebac7fffde9849a546b777493b0e2c5f08205eb62f561abb2475e49a3",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-50.npz": {
+      "sha256": "380a1f99ce4f259dc412cee77fc5906b7c15e834b4b982f27c28479654d4f219",
+      "size_bytes": 4410864
+    },
+    "local/statistics/sub-05/window-05/train/curve-mixed_seed-2/hours-all.npz": {
+      "sha256": "0b6a3976a075dc589dbdc13e5f6168dab2fd73a3ecff2cc8e30afe2396a61a74",
+      "size_bytes": 4410864
+    },
+    "scores/sub-05_window-01_parcels.npz": {
+      "sha256": "516a9b142a995f24054714b4f878b14d45cb267ed47ada53c368226867a83bb5",
+      "size_bytes": 9073300
+    },
+    "scores/sub-05_window-01_scores.tsv": {
+      "sha256": "318a962365bcd99cf7b55427cf131d1f106692d89cc887d21165f0c47c04df87",
+      "size_bytes": 15766356
+    },
+    "slurm/array.sh": {
+      "sha256": "4e8db5f5ed8e1b76760ac830ca6c318102b4da6a4366fe240821e371e8ed4e2f",
+      "size_bytes": 929
+    },
+    "slurm/jobs.tsv": {
+      "sha256": "d91703819364a33f8b3f81d626d3d9808f2ffd8847c30d751c1a30ddf405322d",
+      "size_bytes": 237
+    },
+    "smoke/figures/figure_scaling/last_point_horizon-1.tsv": {
+      "sha256": "48a5a46c92a38415165010a49233698e045fbc7fc5ba6df9389794ebe1e526f0",
+      "size_bytes": 850
+    },
+    "smoke/figures/figure_scaling/networks_horizon-1.png": {
+      "sha256": "9b3db19ed74eaef0a8970b6a2dea1cb18ba166cf7391d1e315263e7668941b52",
+      "size_bytes": 53064
+    },
+    "smoke/figures/figure_scaling/scaling_sub-01_window-01.png": {
+      "sha256": "bd6504d74fce12c769103ef619282d121242cbbc83ffacfb52fff91ce40b1535",
+      "size_bytes": 147903
+    },
+    "smoke/figures/figure_scaling/scaling_sub-01_window-02.png": {
+      "sha256": "8af1ab7c9d24fec7868f74202d9287f99fe414d5b4b15c83c12d8ab16eee5d10",
+      "size_bytes": 155024
+    },
+    "smoke/figures/figure_scaling/scaling_sub-02_window-01.png": {
+      "sha256": "8e22a1f8e6123fd8476e3a965cd5e03b8f9cb3bb6a5b3c141749a4e85e8dd42a",
+      "size_bytes": 151363
+    },
+    "smoke/figures/figure_scaling/scaling_sub-02_window-02.png": {
+      "sha256": "d98bf1832ec05ff571c33c890430b70a9205b16740f45d7be48babf496dec0c7",
+      "size_bytes": 153739
+    },
+    "smoke/folds/cneuromod_folds.tsv": {
+      "sha256": "70a2a3bd4954c92b1bd4fc0bd4c7249d3fcc50be63a93e6dc2e327755ebad220",
+      "size_bytes": 3531
+    },
+    "smoke/folds/folds_summary.tsv": {
+      "sha256": "d73691bc2b86275ff398d35574113ff6d73b8b5c3f27f9c0d17ece815b5ab7af",
+      "size_bytes": 149
+    },
+    "smoke/notebooks/figure_scaling.ipynb": {
+      "sha256": "0a11482fa2e0b853f344379d5ee3a53451acc56b2bbde5c47a9be7b14be7d8e7",
+      "size_bytes": 17027
+    },
+    "smoke/scores/sub-01_window-01_parcels.npz": {
+      "sha256": "13a47b00ff55b821c6d90b6c745f2786071fccee5692379a369b886e843e664e",
+      "size_bytes": 25482
+    },
+    "smoke/scores/sub-01_window-01_scores.tsv": {
+      "sha256": "c0f13e557fb1dd2df077261d794f3705a9f255f6a418da89c39e2f0ab6ecb4ff",
+      "size_bytes": 119283
+    },
+    "smoke/scores/sub-01_window-02_parcels.npz": {
+      "sha256": "bcb074d5a62b1f5ffd0a12ff3da43b216c55548f9e365378e07e478b0ca9acc5",
+      "size_bytes": 25479
+    },
+    "smoke/scores/sub-01_window-02_scores.tsv": {
+      "sha256": "c4a4ac83f038a8e259c27c898cc3dffcb91dbcb686d4cc328b3d61855eb3a99c",
+      "size_bytes": 119459
+    },
+    "smoke/scores/sub-02_window-01_parcels.npz": {
+      "sha256": "1f1ab5c26dc2adf072d14198068ca0cd13f858b1e1264d8ea5144fc10728b3e4",
+      "size_bytes": 25474
+    },
+    "smoke/scores/sub-02_window-01_scores.tsv": {
+      "sha256": "c2733efc56f4472cfdccaacd75d76871cd06cb2cfbbad4d833aa7b379d60eb00",
+      "size_bytes": 119351
+    },
+    "smoke/scores/sub-02_window-02_parcels.npz": {
+      "sha256": "3231c49c94f29233260bf14715e98bfb9987a9649a1c0098661e6cfcc214dba1",
+      "size_bytes": 25481
+    },
+    "smoke/scores/sub-02_window-02_scores.tsv": {
+      "sha256": "1cb325bceccadeb3d43ba81889a2d3ad33791e828b58390883d43edfb761c181",
+      "size_bytes": 119583
+    },
+    "smoke/source/cneuromod.all/friends/timeseries/timeseries/cneuromod2026/sub-01/sub-01_task-friends_timeseries.h5": {
+      "sha256": "0a287421c2cef3b51e0c57e8080542455f2bb2df1de7e6138c5ee7d5bad775bf",
+      "size_bytes": 79360
+    },
+    "smoke/source/cneuromod.all/friends/timeseries/timeseries/cneuromod2026/sub-02/sub-02_task-friends_timeseries.h5": {
+      "sha256": "9292179686552748d4bce2ec2ed814b30913cad34491a6d9a7164b59cb228418",
+      "size_bytes": 79360
+    },
+    "smoke/source/cneuromod.all/mario/timeseries/timeseries/cneuromod2026/sub-01/sub-01_task-mario_timeseries.h5": {
+      "sha256": "a71c7d229880a79524dbc037562d55875be7ca816741c351dc9256a07bf4110f",
+      "size_bytes": 64128
+    },
+    "smoke/source/cneuromod.all/mario/timeseries/timeseries/cneuromod2026/sub-02/sub-02_task-mario_timeseries.h5": {
+      "sha256": "3cbfcdf1bee995361442cf24beeb555613e587f7fb36e93a022a08236a12c881",
+      "size_bytes": 64128
+    },
+    "smoke/source/cneuromod.all/ood/timeseries/timeseries/cneuromod2026/sub-01/sub-01_task-ood_timeseries.h5": {
+      "sha256": "583bf96d14ea6c659295b7d522306800caa842919d884f23f65420c163bbdfeb",
+      "size_bytes": 12736
+    },
+    "smoke/source/cneuromod.all/ood/timeseries/timeseries/cneuromod2026/sub-02/sub-02_task-ood_timeseries.h5": {
+      "sha256": "26cd7fb830e62378f46183a125b87e6abbe9cb28ed2e7c680a5f2da1b26869ee",
+      "size_bytes": 12736
+    },
+    "smoke/source/run_tables/friends/friends_sub-01_runs.tsv": {
+      "sha256": "7a91e0814eaf8b4cf4d09badc4a3ca59706769196aaa367d5f79d144ad62c5b8",
+      "size_bytes": 1230
+    },
+    "smoke/source/run_tables/friends/friends_sub-02_runs.tsv": {
+      "sha256": "f98ca545bd03538828531ff5332756b1925ab5e574b78fbc47606494f705f9e7",
+      "size_bytes": 1230
+    },
+    "smoke/source/run_tables/mario/mario_sub-01_runs.tsv": {
+      "sha256": "ea135663b9cd9931094543d0c1ea2a2a356838f62bc1a510a1ac0b366a64fda2",
+      "size_bytes": 970
+    },
+    "smoke/source/run_tables/mario/mario_sub-02_runs.tsv": {
+      "sha256": "51046ebc510c54a757b49e4dceca328c6961e4e6ea7264d3897fdcc407dad0df",
+      "size_bytes": 970
+    },
+    "smoke/source/run_tables/ood/ood_sub-01_runs.tsv": {
+      "sha256": "00e001e7b52e1fe2380ba474763bfe0c00650fec2d967c78f7d078019cce0881",
+      "size_bytes": 198
+    },
+    "smoke/source/run_tables/ood/ood_sub-02_runs.tsv": {
+      "sha256": "ac4950aa835d39af1a5a4899d5316abb48ab2c56f888b9001bffb78c6385c1e1",
+      "size_bytes": 198
+    },
+    "smoke/statistics/sub-01/window-01/eval/ood_ood.npz": {
+      "sha256": "02bb41bee2a0964cc6d8ae0b79bddb1eb062b6aa292a2abd70dac4862f3f16c2",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/eval/test_friends.npz": {
+      "sha256": "d2ba4e6d70e8e89098c21946907b8024f80c29f9cfb7dc129af91c90c4ace932",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/eval/test_mario.npz": {
+      "sha256": "2d44c0f8c341575644c182d1db9930828c92dcdf3300e392b89145c642c707b8",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/eval/val_friends.npz": {
+      "sha256": "b53cccd90be77b8764f1a1147dcc56d0346fc4a65e335fbe6b3a8d748a55f351",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/eval/val_mario.npz": {
+      "sha256": "3f6dd1be39556b3c40fe39af23e1c6c76fd2f5d634b826cc14e93e4d4008d56d",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/scaling_index.tsv": {
+      "sha256": "5e9f2d06915ea454ae0106b3be2a9b9861163c43deeef9a773fc5d6b75599f2b",
+      "size_bytes": 224
+    },
+    "smoke/statistics/sub-01/window-01/train/curve-friends_seed-0/hours-0.1.npz": {
+      "sha256": "63f9e273b270775621138a67db53e0ae412b5ca2b51303b3f8e190ab274efe91",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/train/curve-friends_seed-0/hours-0.2.npz": {
+      "sha256": "06503bbd39981de0859c4bc8cbef48f6ea011c09e26e3758d6230969434f8195",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "3e9b0d5859d9740b4799db76eae205b0afc315e07679a8cece4bfc1f8c4036e8",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/train/curve-mixed_seed-0/hours-0.1.npz": {
+      "sha256": "644a5d404412021744125f024f62262ce3b5d4faeffa7af55872b7bac6f02adc",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/train/curve-mixed_seed-0/hours-0.2.npz": {
+      "sha256": "19e395a2c8b8ea609d2cfde7a596c286d111b7b7a0cbabcd61609dd3eccd019d",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-01/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "f847aad32c39309df4cfd7289d53274ba24a7b99ef2717b1a8c518bc2c7c3fd2",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-01/window-02/eval/ood_ood.npz": {
+      "sha256": "13e8793f7d99cddd1c146e7c7fed3c88ab021da8b48165e6d25eee7778005fdb",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/eval/test_friends.npz": {
+      "sha256": "2acb45040209e62ee5bda2b818e2d8481bba996bfd55d1eb769da1a0adf5a9f0",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/eval/test_mario.npz": {
+      "sha256": "d4a81321adb120252922230d33e148f00c9cacd589c147bc0b02c70b3ba2ceac",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/eval/val_friends.npz": {
+      "sha256": "e4b7a52008ad2d8e5fd6160587733e60c5381377473294c1ed2042b5d3c20741",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/eval/val_mario.npz": {
+      "sha256": "9a89baa3fe8bcb01a5a97f94e0ebc02edf4be0c1066c6e1706abb9c8d45e28d9",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/scaling_index.tsv": {
+      "sha256": "151459d0401c8d897f96336ec295d86970bba6f00bc1b750e824b24a2b10e7de",
+      "size_bytes": 223
+    },
+    "smoke/statistics/sub-01/window-02/train/curve-friends_seed-0/hours-0.1.npz": {
+      "sha256": "e9a556a24d4653cbc87b4d6b15d4f6359e63f38b078f30952177909a9d0f3c57",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/train/curve-friends_seed-0/hours-0.2.npz": {
+      "sha256": "9a28f48374f6e4d4aabfcecc19a27fed3d3629a75545b5f0e84d457cf820e5a4",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "1c0676fc4c2df31a02b344426299a7a9cb7f358c5d4207abd4a20423d1b9fd22",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/train/curve-mixed_seed-0/hours-0.1.npz": {
+      "sha256": "f243c4dd42704b57af4f1912f6e6fdf542240ce54b9ffbf433cb8eec08df150c",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/train/curve-mixed_seed-0/hours-0.2.npz": {
+      "sha256": "1c2fc9df7e9998abbbc24aa6341f8bb3229e8b66f93cb8bf97e1f269904c2d88",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-01/window-02/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "d6754d9f7f58fe475f90097e7303d9ffd285f790ae653c5a876f00abd4defcf4",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-01/eval/ood_ood.npz": {
+      "sha256": "64b31779f6ad9bfaa24b35ea38eb45c5442e8ea131ec694ac80014feca111cb5",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/eval/test_friends.npz": {
+      "sha256": "80c1ded9df802c4d31accd736882ed9b87e1d52bad25cb313522b68044b545f6",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/eval/test_mario.npz": {
+      "sha256": "4cadb468f477a5ccfa479a434aacefdad9eb3eee72d8c298cdd6b558ab999ade",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/eval/val_friends.npz": {
+      "sha256": "4673f5f898cb9ac6fb3ac96a3460dbcde1f29d4c840ff6751798d075f9317042",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/eval/val_mario.npz": {
+      "sha256": "67c7b8db1d6ac994789705ed8b77efac064bb12442058166a4d0b4c53b724de2",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/scaling_index.tsv": {
+      "sha256": "5e9f2d06915ea454ae0106b3be2a9b9861163c43deeef9a773fc5d6b75599f2b",
+      "size_bytes": 224
+    },
+    "smoke/statistics/sub-02/window-01/train/curve-friends_seed-0/hours-0.1.npz": {
+      "sha256": "586fe63a116ae881906dbc9e7013a8c1839b1fb9e1dee66d26b64e8b1bbb7682",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/train/curve-friends_seed-0/hours-0.2.npz": {
+      "sha256": "6b193c22e38fb409c7ae5111174b062ea8d714dab5a0b02a1dbf67de31eeca2e",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "89894868d9d618e934a5361ee2f11a7f8c2e7b12a95b6f25426646cfe75e514d",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/train/curve-mixed_seed-0/hours-0.1.npz": {
+      "sha256": "49d3fdf96568ae8dd243cb4d6a2ef28bbe775105d51fdbabb944b7e86ab112bc",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/train/curve-mixed_seed-0/hours-0.2.npz": {
+      "sha256": "d14610b8d873c5413349f2e1ec38d37101c94091213053a087785aa1265f0691",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-01/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "62b21a2c9bae004e4b177e664b3a19f3606faea3e3f230d65f5e009aa6a2a976",
+      "size_bytes": 10480
+    },
+    "smoke/statistics/sub-02/window-02/eval/ood_ood.npz": {
+      "sha256": "97087cc8a631a2080b81f7018dac0629e777715e65c22fa6260a4d1e5ae6cf37",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/eval/test_friends.npz": {
+      "sha256": "21ab3e73a1fc2d7110cf503ae4c6ebb05fdaba303e15ac302f9d496bd5b9c95a",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/eval/test_mario.npz": {
+      "sha256": "36f750f7a9a2a6378b412a516baebd317baca2e0835dd0430592c880fa30796b",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/eval/val_friends.npz": {
+      "sha256": "45083f628f4bb869d103f693d342ef8896507f155b8fd957c5335b77e7d009eb",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/eval/val_mario.npz": {
+      "sha256": "46bd4e1ac4b39fa10adf340763c835b8624a7d34785db4d650b52bbfd1702d58",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/scaling_index.tsv": {
+      "sha256": "151459d0401c8d897f96336ec295d86970bba6f00bc1b750e824b24a2b10e7de",
+      "size_bytes": 223
+    },
+    "smoke/statistics/sub-02/window-02/train/curve-friends_seed-0/hours-0.1.npz": {
+      "sha256": "7245e3acbc5a35a677a311c3ef887b19ad2513dbf9e310768136c4ea2aeea52f",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/train/curve-friends_seed-0/hours-0.2.npz": {
+      "sha256": "c26169eb2bb2256f86501a7f827411dd42b0e9a1d821913f12646051bffd9286",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "b40854c2a932d31c4ba38937542717074b6b244a26c3ac835426b0093250401a",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/train/curve-mixed_seed-0/hours-0.1.npz": {
+      "sha256": "bd57e3c4896d6c656f14fb61462655a749a84f68625c4a36aa326107e28a8de5",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/train/curve-mixed_seed-0/hours-0.2.npz": {
+      "sha256": "362282db24de11ea06974bc3a7644697a8492d93d7ec4f6dd7260bdab664552c",
+      "size_bytes": 20848
+    },
+    "smoke/statistics/sub-02/window-02/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "fa4cbb539f01c0cd8440002a769ce11b86538b144b35ebca8886eb413c2bbbba",
+      "size_bytes": 20848
+    },
+    "statistics/sub-05/window-01/eval/ood_ood.npz": {
+      "sha256": "c5da31381ae02517c7cca50b5ff25390f1e80b7dc85716b4c80be5824bff2423",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_friends.npz": {
+      "sha256": "ee46779491fc95e55db908a936067d066bcd5c67e6738aafd58a0c1a367ebb67",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_harrypotter.npz": {
+      "sha256": "54e9a1f56012ccaa5afd5af0e84abd5ed02d6bf7bfa80e46c2dc5779f3133268",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_hcptrt.npz": {
+      "sha256": "619c9d83cf70ae1bacfe3bc772193fd74e071cfb9556d1c0cdadbd35b15736a7",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_langlocalizer.npz": {
+      "sha256": "2925ff1815a676c44afae9dc6bc6fbdf555bc1ceb2eef3299b95709d4a3ef7cc",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_mario.npz": {
+      "sha256": "eb468eb87d417a1ba23759881a596ae115d36799944ce1c4f02d74bef8eda280",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_mario3.npz": {
+      "sha256": "30acd6db5e73dc7521e730e7be0e5ec7627f68e0e17439c80bfae9be3beb645f",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_mariostars.npz": {
+      "sha256": "a0865e327e373cf6bb3a4b3f9d24fc52753383639f207d6a1532e2d7783f8758",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_movie10.npz": {
+      "sha256": "b8b9dba2bcaba3a36a03e3c67136c60f7cbc4188b1d6a28e3f3aa7b7499e3432",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_mutemusic.npz": {
+      "sha256": "1e1985e14b7fac2ef1e2135154eaf524bff852403d290d95ad29b69d46f94d97",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_narratives.npz": {
+      "sha256": "c049461eb3a56047524a54a4f490484df1b23cd3827a3e80c5082b20d26c77b8",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_petit-prince.npz": {
+      "sha256": "56073e974e169c10345206fb2af8f91b1c72068876e04e1f604b14a846d32c3f",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/test_retinotopy.npz": {
+      "sha256": "3651d9161cac0f2df8c1023625bdca3c5a0e6a7d19187c50e45f5f2c05f867ef",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_friends.npz": {
+      "sha256": "a7c48853d11c33773198d4fddb0c5f802217af360eabf16b9490c7f76912a7ca",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_harrypotter.npz": {
+      "sha256": "2081e57044d7c7fe49ec52ae10148ce723474ce706b9137cc3406c8d870676bf",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_hcptrt.npz": {
+      "sha256": "5f48a7d4f7a4fdf98fa0e8c9d8d83b24462fb73b7f593a5f3d63b6f7a97e2193",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_langlocalizer.npz": {
+      "sha256": "d6828765e385a626fa4e26419992dfbcb607c7c7065ab1ca29e16d517efb9fd5",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_mario.npz": {
+      "sha256": "e04ef789903a7b003d7824e07db0ee7af28e36a1c4447052220e749f9229aba8",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_mario3.npz": {
+      "sha256": "a417b691de8228616524139f3b74b05b004208037b034f73ab1765c7bbc5b17d",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_mariostars.npz": {
+      "sha256": "39b7ec86c9cc3dd1182405e73fd453a2275fab674ed829584c1d3a648f124040",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_movie10.npz": {
+      "sha256": "4adae43383abc18a6bc3fa9cbb48d658a06fe44a3002051ac44c058775f023d4",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_narratives.npz": {
+      "sha256": "69fe3a735bcbf78fb4774ec54c138e72144b925abc4d5b96a7d6f307d335525f",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_petit-prince.npz": {
+      "sha256": "739b9d8194a0b54866283284c95e2de7297106a10bc2d83dd36c8054b0c33a79",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/eval/val_retinotopy.npz": {
+      "sha256": "dcd4f2f3be299ef3e556116c6a02dd7c86404f667d755ccdcc13d718e58adf9a",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/scaling_index.tsv": {
+      "sha256": "efc9765f924629b56f5f8cd25beb7d29bcf4c124532b884a81cdccb4abaff993",
+      "size_bytes": 1498
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-0.5.npz": {
+      "sha256": "84836fc3d8527e529f718006adaefc5e19628ed1f1ef663b6f76f651a1196a59",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-1.npz": {
+      "sha256": "ca96ff56ee30cd47c39acdfbe73af3d3607af8eb58cf4107b328cfa0f021f966",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-10.npz": {
+      "sha256": "72f2c3dda8cf3161eb1744ddfa95b59437df57775ea30f7ea584b8f188fdaa0c",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-2.npz": {
+      "sha256": "1b71ce6ff53f3a80b5e088f8bd45dc2725a90db79ff456c1451ffe0f67d75984",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-20.npz": {
+      "sha256": "ee7895a3f4180f2cd5f8d8283d73f0e179073ca299378c45852a84a14831bf88",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-5.npz": {
+      "sha256": "d91e617a4b421b8ecd9e47e392e2795dd88d5689fff590042e251e0860ad03dd",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-0/hours-all.npz": {
+      "sha256": "a2c257a33d560636bf9617017df78fd95993c5f461aee10ca9d0c83a6b884ff1",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-0.5.npz": {
+      "sha256": "45e9423d945d9a7fe25216af0c7509eaad931f633eb935b3fe43d27721f8d985",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-1.npz": {
+      "sha256": "1041bfe24aa50a9c76f5940013a1e3272a20444ed5435805d1fb51ecd3a9b350",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-10.npz": {
+      "sha256": "075b2a7741365463037e7b34e70e5bbccb8f04c5b2b98af2899264ece3cd5144",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-2.npz": {
+      "sha256": "ee7eba810195c5cbe23bb84a82d98eb022ce1c60728957a75dbccf0bbf6029cd",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-20.npz": {
+      "sha256": "9f6a99642e798bdfc9c1121e2b741b0a59ffb6ba258889ba0aafde816bb83ea4",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-5.npz": {
+      "sha256": "7384e2df7a43c7972fdd86f19582fd59ecd9b7c43d959eb437dea5fccfae3e74",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-1/hours-all.npz": {
+      "sha256": "0588f366da9c0da0308b10833b737d95093835f21e94004d7c7f6a9d3d28a301",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-0.5.npz": {
+      "sha256": "45e9423d945d9a7fe25216af0c7509eaad931f633eb935b3fe43d27721f8d985",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-1.npz": {
+      "sha256": "22215d12768ce4f215441ea72dfdf7771a1463b26b7935df64d7a87d8502f198",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-10.npz": {
+      "sha256": "20aa5759008fa1c76833f609f68127bfa6178d4829a575f6e9fa1eae3abca50e",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-2.npz": {
+      "sha256": "5ab6d7c749993ea623924b081910002252fa9ec02fb80d9fb15eb771b57f1060",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-20.npz": {
+      "sha256": "0ad55141ff9cea5583de6329eba40114814265793e38c1cb001b67f6f6e7c4ae",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-5.npz": {
+      "sha256": "b5eb3a6569758b3ec7934bee1ae417c99e794cc444032a7e7a810ba530fcccb1",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-friends_seed-2/hours-all.npz": {
+      "sha256": "45dc70b894b832000d9257699032104054f8dd90dd90618cd88fafc11c693375",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-0.5.npz": {
+      "sha256": "84836fc3d8527e529f718006adaefc5e19628ed1f1ef663b6f76f651a1196a59",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-1.npz": {
+      "sha256": "ca96ff56ee30cd47c39acdfbe73af3d3607af8eb58cf4107b328cfa0f021f966",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-10.npz": {
+      "sha256": "fce1ffcbf1518ddce42abe0708185ef01ce6ce524d0f8fdf6847f75015d27911",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-2.npz": {
+      "sha256": "2d4aac86ed876adb79680df11495e81788bf7a455bcd693d49bdfe3d6e4b07d1",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-20.npz": {
+      "sha256": "410467d3847528530a2296af3745b2c08d9fcc1e8247ad6cb0e0884d592988f2",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-5.npz": {
+      "sha256": "e0a2f2d3e1d8686527fd61beca7c0ac0be971898a54986f8799a5e4f66208381",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-50.npz": {
+      "sha256": "ce2fc2608e6ef1951f84e3e9fbb7ea7834142ce207facb71dd2ecd74d2f3b4b5",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-0/hours-all.npz": {
+      "sha256": "f4c87a2014cbc30c3dbf9b00bc99b01e2910d8b894d8b53dc9f7b3d8e69bea80",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-0.5.npz": {
+      "sha256": "45e9423d945d9a7fe25216af0c7509eaad931f633eb935b3fe43d27721f8d985",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-1.npz": {
+      "sha256": "bc9c591be8e3b88533ef0beb0c23f9c1f99ddca5d297801f02df72072329e0aa",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-10.npz": {
+      "sha256": "7725be6d60dfcd619a31a87cce98117642ad1a31d5a851d3d5e33ae06559c3a6",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-2.npz": {
+      "sha256": "b70f9682d531d0a7d39d574f37420db8db5aafb8aceafc1c3b8765943e386b73",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-20.npz": {
+      "sha256": "99e32fc369c4a156c31abe6a48b53f083fdbfa7de24a3f70e7427d1a3fc9daf8",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-5.npz": {
+      "sha256": "93590ad9708f20801323a3b3da2e8b51a228ae7970ff42bb6c81d5ba53fba18b",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-50.npz": {
+      "sha256": "8c85677e429944a3f0450dbcc8323ea40f0d51f0f5175f8d7ea9847f2e1450ff",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-1/hours-all.npz": {
+      "sha256": "d248907af3c7575b73fb8fad6247ab31c25e5a9cf7193bebb3ffcdf908c2d7cd",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-0.5.npz": {
+      "sha256": "64eafd59a0d1fad3f72bb4fdad8d5e75e033b0ae23f8520d17cdba2fe402ce3a",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-1.npz": {
+      "sha256": "6b535b06a40822a4e1a139fe6f610f4a1e442c6f183fc27ec276d99af08eff1f",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-10.npz": {
+      "sha256": "3bd7e6c86df84e6f30d2c5f409bf694d64f208af93e4474f43fe95ee88f0455d",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-2.npz": {
+      "sha256": "978b1295dc7429cdd7de892547356bd0fb768bb3a06ca51f02dba2c9825732c3",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-20.npz": {
+      "sha256": "e5244e21a6d0793d4548916609545ac083fa8bef5e87c9da656351c2167c1ac1",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-5.npz": {
+      "sha256": "2d9bf58cfa5af0f8ce8edd38247a0ab3d0f0f79d226297c614cc000350ddd8dc",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-50.npz": {
+      "sha256": "810500eccbf2a8f92e9566a1221aa28e687ee0991b61c2fc69f68a30e025ccba",
+      "size_bytes": 72123664
+    },
+    "statistics/sub-05/window-01/train/curve-mixed_seed-2/hours-all.npz": {
+      "sha256": "d3b973287ee43938ed4a993991957cae0224f660e65814d99d59f374f1cc82f5",
+      "size_bytes": 72123664
+    }
+  },
+  "recorded_at": "2026-12-12T19:49:50+00:00",
+  "repository": {
+    "branch": null,
+    "commit": null,
+    "dirty": true,
+    "remote": null,
+    "toplevel": "/home/pbellec/git/friends-reasons.autoregression"
+  },
+  "schema": "airoh/provenance/1",
+  "tasks": [
+    "run-folds",
+    "run-statistics",
+    "run-scores",
+    "run-notebooks"
+  ]
+}

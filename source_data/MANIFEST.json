@@ -1,0 +1,63 @@
+{
+  "assets": {
+    "cneuromod_all": {
+      "datalad_id": "8d29aa4a-b016-4e8e-ac87-fa9b8b8a9359",
+      "declared_source": "../cneuromod.all",
+      "exists": true,
+      "git": {
+        "branch": "dash-asset",
+        "commit": "12ca07058afd4cb1ba538a5d3b8dcfeb88852a37",
+        "dirty": true,
+        "remote": "git@github.com:courtois-neuromod/cneuromod.all.git",
+        "toplevel": "/home/pbellec/git/cneuromod.all"
+      },
+      "is_symlink": true,
+      "mode": "symlink",
+      "mtime": "2026-12-12T19:03:42+00:00",
+      "path": "source_data/cneuromod.all",
+      "resolved_path": "/home/pbellec/git/cneuromod.all",
+      "sha256": null,
+      "size_bytes": null
+    },
+    "parcel_networks": {
+      "datalad_id": null,
+      "declared_source": "../cneuromod.all.connectome_stats/source_data/cneuromod2026_networks.tsv",
+      "exists": true,
+      "git": {
+        "branch": "main",
+        "commit": "1566b0275ef2ffa633575ce8f411b887df5bc037",
+        "dirty": false,
+        "remote": "git@github.com:courtois-neuromod/cneuromod.all.connectome_stats.git",
+        "toplevel": "/home/pbellec/git/cneuromod.all.connectome_stats"
+      },
+      "is_symlink": true,
+      "mode": "symlink",
+      "mtime": "2026-08-18T02:09:31+00:00",
+      "path": "source_data/cneuromod2026_networks.tsv",
+      "resolved_path": "/home/pbellec/git/cneuromod.all.connectome_stats/source_data/cneuromod2026_networks.tsv",
+      "sha256": "0bbd5319a6d54ae3f6f22c819f5b2933852cf3603468421c88b2ed361ff81bc8",
+      "size_bytes": 43088
+    },
+    "run_tables": {
+      "datalad_id": "a66eebf1-640d-4c8f-bc25-4113fe8f15bd",
+      "declared_source": "../cneuromod.all.statistics",
+      "exists": true,
+      "git": {
+        "branch": "main",
+        "commit": "3fb6d567aa8fba27e0e4a1993eca1c44f1193f71",
+        "dirty": false,
+        "remote": "git@github.com:courtois-neuromod/cneuromod.all.statistics.git",
+        "toplevel": "/home/pbellec/git/cneuromod.all.statistics"
+      },
+      "is_symlink": true,
+      "mode": "symlink",
+      "mtime": "2026-12-01T02:05:48+00:00",
+      "path": "source_data/cneuromod.all.statistics",
+      "resolved_path": "/home/pbellec/git/cneuromod.all.statistics",
+      "sha256": null,
+      "size_bytes": null
+    }
+  },
+  "recorded_at": "2026-12-12T19:13:33+00:00",
+  "schema": "airoh/manifest/1"
+}

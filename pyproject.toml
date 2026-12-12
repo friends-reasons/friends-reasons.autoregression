@@ -1,0 +1,35 @@
+[project]
+name = "friends-reasons-autoregression"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "airoh[datalad]>=0.5.0",
+    "invoke",
+    "requests",
+    "jupyter>=1.0",
+    "nbconvert>=7.0",
+    "matplotlib>=3.5",
+    "pandas>=1.3",
+    "numpy>=1.24",
+    "h5py>=3.8",
+    "scikit-learn>=1.3",
+    "ruff",
+    "pytest",
+]
+
+[tool.pytest.ini_options]
+# Confine collection to tests/: source_data/ holds symlinked datasets that ship
+# their own test files.
+testpaths = ["tests"]
+norecursedirs = ["source_data", "output_data", ".venv", ".git"]
+
+[tool.ruff]
+line-length = 100
+extend-exclude = ["source_data", "output_data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+# Plotting cells read better unwrapped.
+"*.ipynb" = ["E501"]

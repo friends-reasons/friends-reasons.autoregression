@@ -1,0 +1,17 @@
+*.tsv
+*.h5
+
+# Guard: CNeuroMod content is neuroimaging data under a data-use agreement. No
+# fetch step writes a volume here, but keep these so one is never committed.
+*.nii
+*.nii.gz
+
+# Fetched datasets (normally symlinks to local checkouts).
+cneuromod.all
+cneuromod.all.statistics
+
+# Which files this machine could not retrieve. Per-environment, never shared.
+.fetch_failures.json
+
+# Provenance is tracked: it records what the inputs actually were.
+!MANIFEST.json

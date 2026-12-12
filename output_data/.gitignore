@@ -1,0 +1,7 @@
+# Everything computed is ignored, except the fold table and provenance.
+*
+!.gitignore
+!CONTENT.md
+!PROVENANCE.json
+!folds/
+!folds/*.tsv
