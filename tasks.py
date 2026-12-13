@@ -13,6 +13,23 @@ def _dataset_dir(c, name):
     return Path(c.config.get("datasets", {}).get(name, {})["output_dir"])
 
 
+def _install_dataset(c, name, source=None):
+    """Link an existing checkout of a `datasets:` entry, or clone it from its `url`.
+
+    An explicit `source` must exist. The default `source:` of invoke.yaml is a
+    convenience for machines that have a checkout next to this repository: when
+    it is not there, the dataset is cloned.
+    """
+    from airoh.datalad import ensure_dataset
+
+    entry = dict(c.config.get("datasets")[name])
+    default = entry.get("source")
+    if source is None and default and not Path(default).expanduser().exists():
+        print(f"🫧 No checkout at {default}: cloning {name} from {entry['url']}")
+        default = None
+    ensure_dataset(entry["output_dir"], url=entry.get("url"), source=source or default)
+
+
 def _settings(c, smoke=False, n_parcels=None, output_dir=None):
     """Paths and model settings of one run, with the smoke overrides applied.
 
@@ -123,8 +140,7 @@ def fetch_cneuromod(c, source=None):
     Symlinks an existing checkout, or `datalad clone`s the remote. This gets
     the dataset tree only, no annexed content.
     """
-    from airoh.datalad import install_dataset
-    install_dataset(c, "cneuromod_all", source=source)
+    _install_dataset(c, "cneuromod_all", source=source)
 
 
 @task(help={"source": "Existing local cneuromod.all.statistics checkout to symlink."})
@@ -134,8 +150,7 @@ def fetch_run_tables(c, source=None):
 
     The run tables are plain git files, so no content retrieval follows.
     """
-    from airoh.datalad import install_dataset
-    install_dataset(c, "run_tables", source=source)
+    _install_dataset(c, "run_tables", source=source)
 
 
 @task(help={

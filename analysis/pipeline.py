@@ -93,6 +93,7 @@ def compute_statistics(folds, loader, subject, window, settings, output_dir, n_p
             stats, skipped = _accumulate(group, loader, window, n_horizons, n_parcels)
             missing += skipped
             stats.save(target / "eval" / f"{fold}_{dataset}.npz")
+    print(f"   {subject} window {window}: held-out folds written", flush=True)
     index = []
     train_rows = rows[rows["fold"] == "train"]
     for curve, datasets in settings["curves"].items():
@@ -114,6 +115,8 @@ def compute_statistics(folds, loader, subject, window, settings, output_dir, n_p
                 index.append({"curve": curve, "seed": seed, "point": label, "n_runs": n_runs,
                               "hours": ordered["duration_h"].iloc[:n_runs].sum(),
                               "n_samples": running.n_samples})
+            print(f"   {subject} window {window}: curve {curve}, seed {seed}: "
+                  f"{len(cuts)} scaling point(s) written", flush=True)
     index = pd.DataFrame(index)
     index.to_csv(target / "scaling_index.tsv", sep="\t", index=False)
     if missing:
